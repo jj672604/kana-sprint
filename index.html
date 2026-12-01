@@ -10,8 +10,8 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Alegreya:wght@400;700&display=swap">
-  <script type="module" crossorigin src="./assets/index-Cv7_T3Hl.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CsNR9pll.css">
+  <script type="module" crossorigin src="./assets/index-dx-m2yVg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BdtCu-eZ.css">
 </head>
 <body>
 <div class="wrap">
@@ -31,6 +31,7 @@
 <section class="panel main" aria-labelledby="h-game">
   <h2 class="px" id="h-game">Learn the kana</h2>
   <div class="chips" role="group" aria-label="Mode" id="modes"></div>
+  <p><button id="sound" aria-pressed="true">Sound on</button></p>
 
   <div id="pick">
     <div id="learnbox">
@@ -47,11 +48,13 @@
 
   <div id="intro" hidden>
     <div class="px" id="introtitle"></div>
+    <p>Tap a character to hear it.</p>
     <div class="intro" id="introgrid"></div>
     <p><button class="go" id="introgo">Start practice</button></p>
   </div>
 
   <div id="chart" hidden>
+    <p>Tap any character to hear it.</p>
     <div class="legend px"><span class="cell learned">Learned</span><span class="cell learning">In progress</span><span class="cell locked">Locked</span></div>
     <div id="chartbody"></div>
   </div>
