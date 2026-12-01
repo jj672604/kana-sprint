@@ -10,8 +10,8 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Alegreya:wght@400;700&display=swap">
-  <script type="module" crossorigin src="./assets/index-CDEhBJlj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BV_Jmr0_.css">
+  <script type="module" crossorigin src="./assets/index-P1pUtZqf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CsNR9pll.css">
 </head>
 <body>
 <div class="wrap">
@@ -29,12 +29,31 @@
 
 <div class="cols">
 <section class="panel main" aria-labelledby="h-game">
-  <h2 class="px" id="h-game">Sign reading</h2>
+  <h2 class="px" id="h-game">Learn the kana</h2>
+  <div class="chips" role="group" aria-label="Mode" id="modes"></div>
 
   <div id="pick">
-    <p>Pick a set. Each round is 2 minutes. You see a word from a sign or menu in romaji. Tap the kana that spells it. Misses come back first next time.</p>
-    <div class="chips" role="group" aria-label="Word set" id="sets"></div>
+    <div id="learnbox">
+      <p id="progress"></p>
+      <p>Each row opens with a look at its characters. Then you see one character and tap its reading. Characters you know well sometimes come back the other way round. The next row opens when every character so far is in box 3 or higher. Misses come back first.</p>
+    </div>
+    <div id="wordsbox" hidden>
+      <p>Pick a set. You see a word from a sign or menu in romaji. Tap the kana that spells it. Misses come back first next time.</p>
+      <div class="chips" role="group" aria-label="Word set" id="sets"></div>
+    </div>
+    <p>Each round is 2 minutes.</p>
     <p><button class="go" id="start">Start round</button></p>
+  </div>
+
+  <div id="intro" hidden>
+    <div class="px" id="introtitle"></div>
+    <div class="intro" id="introgrid"></div>
+    <p><button class="go" id="introgo">Start practice</button></p>
+  </div>
+
+  <div id="chart" hidden>
+    <div class="legend px"><span class="cell learned">Learned</span><span class="cell learning">In progress</span><span class="cell locked">Locked</span></div>
+    <div id="chartbody"></div>
   </div>
 
   <div id="play" hidden>
@@ -53,6 +72,7 @@
     <div class="card">
       <div class="px score" id="score"></div>
       <div id="missed"></div>
+      <div id="newrow"></div>
       <button class="go" id="again">Next round</button>
     </div>
   </div>
