@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7A4E2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kana Sprint</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Alegreya:wght@400;700&display=swap">
+  <script type="module" crossorigin src="./assets/index-CDEhBJlj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BV_Jmr0_.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 class="px">Kana Sprint</h1>
+    <div class="sub px" id="rank"></div>
+  </div>
+  <div class="chips px">
+    <span class="chip" id="today"></span>
+    <span class="chip" id="streak"></span>
+    <span class="chip" id="ship"></span>
+  </div>
+</header>
+
+<div class="cols">
+<section class="panel main" aria-labelledby="h-game">
+  <h2 class="px" id="h-game">Sign reading</h2>
+
+  <div id="pick">
+    <p>Pick a set. Each round is 2 minutes. You see a word from a sign or menu in romaji. Tap the kana that spells it. Misses come back first next time.</p>
+    <div class="chips" role="group" aria-label="Word set" id="sets"></div>
+    <p><button class="go" id="start">Start round</button></p>
+  </div>
+
+  <div id="play" hidden>
+    <div class="bar" aria-hidden="true"><span id="timebar"></span></div>
+    <div class="px" id="clock"></div>
+    <div class="card">
+      <div class="where px" id="where"></div>
+      <div class="big" id="prompt"></div>
+      <div id="en"></div>
+      <div class="grid" id="opts" role="group" aria-label="Choices"></div>
+      <div id="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="done" hidden>
+    <div class="card">
+      <div class="px score" id="score"></div>
+      <div id="missed"></div>
+      <button class="go" id="again">Next round</button>
+    </div>
+  </div>
+</section>
+
+<aside class="panel side" aria-labelledby="h-ledger">
+  <h2 class="px" id="h-ledger">Village ledger</h2>
+  <div class="px" id="rounds"></div>
+  <div>
+    <div class="px small">Last 7 days (lit = 10 minutes done)</div>
+    <div class="lanterns" id="lanterns"></div>
+    <div class="lab px" id="lanlabels"></div>
+  </div>
+  <div class="px" id="due"></div>
+  <div class="px" id="best"></div>
+  <div class="px" id="total"></div>
+</aside>
+</div>
+</div>
+</body>
+</html>
