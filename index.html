@@ -2,98 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7A4E2A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17131F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Learn hiragana and katakana a few minutes a day.">
 <title>Kana Sprint</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Alegreya:wght@400;700&display=swap">
-  <script type="module" crossorigin src="./assets/index-dx-m2yVg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BdtCu-eZ.css">
+  <script type="module" crossorigin src="./assets/index-B_4H5ogA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CVhrZBuW.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div>
-    <h1 class="px">Kana Sprint</h1>
-    <div class="sub px" id="rank"></div>
-  </div>
-  <div class="chips px">
-    <span class="chip" id="today"></span>
-    <span class="chip" id="streak"></span>
-    <span class="chip" id="ship"></span>
-  </div>
-</header>
-
-<div class="cols">
-<section class="panel main" aria-labelledby="h-game">
-  <h2 class="px" id="h-game">Learn the kana</h2>
-  <div class="chips" role="group" aria-label="Mode" id="modes"></div>
-  <p><button id="sound" aria-pressed="true">Sound on</button></p>
-
-  <div id="pick">
-    <div id="learnbox">
-      <p id="progress"></p>
-      <p>Each row opens with a look at its characters. Then you see one character and tap its reading. Characters you know well sometimes come back the other way round. The next row opens when every character so far is in box 3 or higher. Misses come back first.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span class="art art-logo" aria-hidden="true"></span><span>Kana Sprint</span></div>
+    <div class="stats">
+      <span class="stat stat-flame" id="streakchip"></span>
+      <span class="stat stat-xp" id="xpchip"></span>
+      <button class="iconbtn" id="sound" type="button"></button>
     </div>
-    <div id="wordsbox" hidden>
-      <p>Pick a set. You see a word from a sign or menu in romaji. Tap the kana that spells it. Misses come back first next time.</p>
-      <div class="chips" role="group" aria-label="Word set" id="sets"></div>
-    </div>
-    <p>Each round is 2 minutes.</p>
-    <p><button class="go" id="start">Start round</button></p>
-  </div>
+  </header>
 
-  <div id="intro" hidden>
-    <div class="px" id="introtitle"></div>
-    <p>Tap a character to hear it.</p>
-    <div class="intro" id="introgrid"></div>
-    <p><button class="go" id="introgo">Start practice</button></p>
-  </div>
+  <main id="main" tabindex="-1">
+    <section id="home" class="screen" aria-labelledby="h-home">
+      <h1 class="sr-only" id="h-home">Your path</h1>
+      <div class="card today">
+        <div class="ring" id="ring"></div>
+        <div class="today-text">
+          <p class="eyebrow" id="goaltitle">Today's goal</p>
+          <p class="today-main" id="goalline"></p>
+          <button class="linkbtn" id="goalbtn" type="button"></button>
+          <span class="chip trip" id="trip" hidden></span>
+        </div>
+        <ol class="weekstrip" id="week" aria-label="Last 7 days"></ol>
+      </div>
 
-  <div id="chart" hidden>
-    <p>Tap any character to hear it.</p>
-    <div class="legend px"><span class="cell learned">Learned</span><span class="cell learning">In progress</span><span class="cell locked">Locked</span></div>
-    <div id="chartbody"></div>
-  </div>
+      <div class="card nudge" id="nudge" hidden>
+        <span class="nudge-icon" aria-hidden="true"></span>
+        <div>
+          <p class="nudge-title" id="nudgetitle"></p>
+          <p class="muted">A two-minute review keeps them from fading.</p>
+        </div>
+        <button class="btn btn-soft" id="review" type="button">Review</button>
+      </div>
 
-  <div id="play" hidden>
-    <div class="bar" aria-hidden="true"><span id="timebar"></span></div>
-    <div class="px" id="clock"></div>
-    <div class="card">
-      <div class="where px" id="where"></div>
-      <div class="big" id="prompt"></div>
-      <div id="en"></div>
-      <div class="grid" id="opts" role="group" aria-label="Choices"></div>
-      <div id="feedback" aria-live="polite"></div>
-    </div>
-  </div>
+      <div id="path"></div>
 
-  <div id="done" hidden>
-    <div class="card">
-      <div class="px score" id="score"></div>
-      <div id="missed"></div>
-      <div id="newrow"></div>
-      <button class="go" id="again">Next round</button>
-    </div>
+      <div class="card later">
+        <span class="art art-later" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Later</p>
+          <h2 class="h3">Read real signs</h2>
+          <p class="muted">Station names, menus and shop signs. Best once a few rows are learned.</p>
+        </div>
+        <button class="btn btn-ghost" id="openwords" type="button">Open sign reading</button>
+      </div>
+    </section>
+
+    <section id="chart" class="screen" aria-labelledby="h-chart" hidden>
+      <h1 class="h1" id="h-chart">All characters</h1>
+      <div class="seg" role="group" aria-label="Script" id="scriptfilter">
+        <button type="button" data-script="hira" aria-pressed="true">Hiragana</button>
+        <button type="button" data-script="kata" aria-pressed="false">Katakana</button>
+      </div>
+      <div class="card chart-summary">
+        <p id="chartsum"></p>
+        <div class="bar"><span id="chartbar"></span></div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="sw learned"></span>Learned</li>
+          <li><span class="sw learning"></span>Learning</li>
+          <li><span class="sw new"></span>Open, not tried</li>
+          <li><span class="sw locked"></span>Locked</li>
+        </ul>
+        <p class="muted small">Tap a character to hear it and see what to watch for.</p>
+      </div>
+      <div id="chartbody"></div>
+    </section>
+
+    <section id="words" class="screen" aria-labelledby="h-words" hidden>
+      <button class="linkbtn back" id="wordsback" type="button">Back to path</button>
+      <h1 class="h1" id="h-words">Read real signs</h1>
+      <div id="wpick">
+        <p class="muted">You see a word from a sign or menu in romaji. Tap the kana that spells it. Rounds last 2 minutes and each word read is 1 XP.</p>
+        <div class="chips" role="group" aria-label="Word set" id="sets"></div>
+        <button class="btn btn-primary btn-wide" id="wstart" type="button">Start a round</button>
+      </div>
+      <div id="wplay" hidden>
+        <div class="bar timebar" aria-hidden="true"><span id="timebar"></span></div>
+        <p class="muted" id="clock"></p>
+        <div class="card wcard">
+          <p class="eyebrow" id="where"></p>
+          <p class="wprompt" id="wprompt"></p>
+          <p class="muted" id="wen"></p>
+        </div>
+        <div class="opts" id="wopts" role="group" aria-label="Choices"></div>
+        <p class="wfeedback" id="wfeedback" aria-live="polite"></p>
+      </div>
+      <div id="wdone" hidden>
+        <div class="card">
+          <h2 class="h3" id="wscore"></h2>
+          <div id="wmissed"></div>
+          <button class="btn btn-primary btn-wide" id="wagain" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock">
+    <button class="btn btn-primary btn-wide btn-big" id="continue" type="button"></button>
+  </div>
+  <nav class="tabs" aria-label="Main">
+    <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="12" r="2.5"/><circle cx="7" cy="19" r="2.5"/><path d="M9.3 6.2 14.7 10.8M14.7 13.2 9.3 17.8"/></svg>Path</button>
+    <button type="button" data-tab="chart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Characters</button>
+  </nav>
+</div>
+
+<section class="lesson" id="lesson" aria-labelledby="lessontitle" hidden>
+  <header class="lesson-top">
+    <button class="iconbtn" id="quit" type="button" aria-label="Leave lesson"></button>
+    <div class="bar lessonbar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" id="lessonbar"><span id="lessonfill"></span></div>
+    <span class="sr-only" id="lessontitle"></span>
+  </header>
+  <div class="stage" id="stage"></div>
+  <div class="sheet" id="sheet" aria-live="polite">
+    <div class="sheet-msg" id="sheetmsg"></div>
+    <button class="btn btn-wide btn-big" id="next" type="button">Continue</button>
   </div>
 </section>
 
-<aside class="panel side" aria-labelledby="h-ledger">
-  <h2 class="px" id="h-ledger">Village ledger</h2>
-  <div class="px" id="rounds"></div>
-  <div>
-    <div class="px small">Last 7 days (lit = 10 minutes done)</div>
-    <div class="lanterns" id="lanterns"></div>
-    <div class="lab px" id="lanlabels"></div>
-  </div>
-  <div class="px" id="due"></div>
-  <div class="px" id="best"></div>
-  <div class="px" id="total"></div>
-</aside>
-</div>
-</div>
+<section class="complete" id="done" aria-labelledby="donetitle" hidden>
+  <span class="art art-complete" aria-hidden="true"></span>
+  <h1 class="h1" id="donetitle" tabindex="-1">Lesson complete</h1>
+  <div class="tiles" id="tiles"></div>
+  <div id="donenotes"></div>
+  <button class="btn btn-primary btn-wide btn-big" id="donego" type="button">Continue</button>
+</section>
+
+<dialog class="sheetdlg" id="detail" aria-labelledby="detailromaji">
+  <div id="detailbody"></div>
+  <form method="dialog"><button class="btn btn-ghost btn-wide" type="submit">Close</button></form>
+</dialog>
+
+<dialog class="sheetdlg" id="goaldlg" aria-labelledby="goalh">
+  <h2 class="h3" id="goalh">Daily goal</h2>
+  <p class="muted">A lesson is about 2 minutes and up to 25 XP.</p>
+  <div class="goalopts" id="goalopts" role="radiogroup" aria-labelledby="goalh"></div>
+  <form method="dialog"><button class="btn btn-primary btn-wide" type="submit">Done</button></form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
 </body>
 </html>
