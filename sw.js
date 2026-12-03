@@ -1,5 +1,5 @@
 // Offline cache. shortcut: cache-first means a new deploy shows up only after CACHE is renamed; switch to a build-generated asset list if updates get frequent.
-const CACHE = 'kana-sprint-v6';
+const CACHE = 'kana-sprint-v7';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'])));
   self.skipWaiting();
